@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CDSS · Wireframes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html, body { margin: 0; background: #f0eee9; }
+    body { font-family: 'Kalam', cursive; color: #1a1a1a; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#f0eee9"/>
+      <rect x="34" y="20" width="32" height="60" rx="6" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M40 38 q5 -3 10 0 t10 0" stroke="#d94a2a" stroke-width="1.5" fill="none"/>
+      <rect x="40" y="48" width="20" height="3" rx="1" fill="#d94a2a"/>
+      <rect x="40" y="55" width="14" height="3" rx="1" fill="#1a1a1a"/>
+    </svg>
+  </template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="primitives.jsx"></script>
+  <script type="text/babel" src="screens-welcome.jsx"></script>
+  <script type="text/babel" src="screens-login.jsx"></script>
+  <script type="text/babel" src="screens-signup.jsx"></script>
+  <script type="text/babel" src="screens-home.jsx"></script>
+  <script type="text/babel" src="screens-chat.jsx"></script>
+  <script type="text/babel" src="screens-history.jsx"></script>
+  <script type="text/babel" src="screens-edu.jsx"></script>
+  <script type="text/babel" src="screens-profile.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAKS = /*EDITMODE-BEGIN*/{
+      "accent": "#0a8a8a",
+      "ink": "#1a1a1a",
+      "paper": "#fafaf7",
+      "showAnnotations": true,
+      "fontScale": 1
+    }/*EDITMODE-END*/;
+
+    function App() {
+      const [tweaks, setTweak] = useTweaks(TWEAKS);
+
+      React.useEffect(() => {
+        const r = document.documentElement.style;
+        r.setProperty('--accent', tweaks.accent);
+        r.setProperty('--accent-soft', tweaks.accent + '1f');
+        r.setProperty('--ink', tweaks.ink);
+        r.setProperty('--paper', tweaks.paper);
+      }, [tweaks.accent, tweaks.ink, tweaks.paper]);
+
+      const note = (text, style) =>
+        tweaks.showAnnotations ? <div className="note" style={style}>{text}</div> : null;
+
+      return (
+        <>
+          <DesignCanvas>
+            <DCSection
+              id="intro"
+              title="CDSS · Digestive Health · Wireframes"
+              subtitle="Low-fi sketches · 5 screens × 3 tonal directions (clinical · warm · playful) · single accent for swappable color"
+            >
+              <DCArtboard id="legend" label="Reading guide" width={420} height={300}>
+                <div className="wf" style={{ padding: 18, gap: 10 }}>
+                  <div className="huge">How to read these</div>
+                  <div className="small muted" style={{ marginBottom: 6 }}>
+                    Three vertical columns per row. Same screen, three tones.
+                  </div>
+                  <div className="row" style={{ gap: 10, alignItems: 'flex-start' }}>
+                    <div className="box" style={{ padding: 10, flex: 1 }}>
+                      <div className="tiny accent">A · CLINICAL</div>
+                      <div className="small">Tighter spacing, structured cards, data visible. Trust through precision.</div>
+                    </div>
+                    <div className="box" style={{ padding: 10, flex: 1 }}>
+                      <div className="tiny accent">B · WARM</div>
+                      <div className="small">Generous type, plain language, big bubbles. Feels like a doctor friend.</div>
+                    </div>
+                    <div className="box" style={{ padding: 10, flex: 1 }}>
+                      <div className="tiny accent">C · PLAYFUL</div>
+                      <div className="small">Mascot, emoji, body-map, progress bar. Encouraging, gamified.</div>
+                    </div>
+                  </div>
+                  <Disclaim />
+                  <div className="tiny muted" style={{ marginTop: 4 }}>
+                    Open Tweaks (toolbar) to swap accent, ink &amp; paper colors, or hide annotations.
+                  </div>
+                </div>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="welcome" title="Welcome / Splash" subtitle="First screen on app open — before login or signup">
+              <DCArtboard id="welcome-a" label="A · Clinical" width={360} height={720}>
+                <WelcomeClinical />
+                {note('two clear paths — new vs returning', { top: 460, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="welcome-b" label="B · Warm" width={360} height={720}>
+                <WelcomeWarm />
+                {note('3-slide carousel teaches value before sign-up', { top: 60, right: -8, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="welcome-c" label="C · Playful" width={360} height={720}>
+                <WelcomePlayful />
+                {note('mascot “Gus” — sets a friendly relationship from screen 1', { top: 80, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="login-new" title="Sign In · New user" subtitle="First-time entry · helps users decide between create-account vs sign-in">
+              <DCArtboard id="login-new-a" label="A · Clinical" width={360} height={720}>
+                <AuthClinicalNew />
+                {note('two equal-weight CTAs — clear path split', { top: 280, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="login-new-b" label="B · Warm" width={360} height={720}>
+                <AuthWarmNew />
+                {note('social-first signup · "Sign in" link below', { top: 360, right: -8, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="login-new-c" label="C · Playful" width={360} height={720}>
+                <AuthPlayfulNew />
+                {note('mascot welcome · "Returning?" demoted to footer', { top: 540, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="login-ret" title="Sign In · Returning user" subtitle="App recognizes the user — fast re-entry, no decisions">
+              <DCArtboard id="login-ret-a" label="A · Clinical" width={360} height={720}>
+                <AuthClinicalReturning />
+                {note('method tabs at top — Password / PIN / Face ID', { top: 200, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="login-ret-b" label="B · Warm" width={360} height={720}>
+                <AuthWarmReturning />
+                {note('three list rows · user picks their preference', { top: 280, right: -8, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="login-ret-c" label="C · Playful" width={360} height={720}>
+                <AuthPlayfulReturning />
+                {note('Face ID hero · PIN + password as side options', { top: 360, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="signup" title="Sign Up" subtitle="Three onboarding shapes — single form · stepwise · social-first">
+              <DCArtboard id="signup-a" label="A · Clinical" width={360} height={720}>
+                <SignupClinical />
+                {note('all fields visible — fastest for power users', { top: 220, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="signup-b" label="B · Warm" width={360} height={720}>
+                <SignupWarm />
+                {note('one question per screen — lower cognitive load', { top: 200, right: -8, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="signup-c" label="C · Playful" width={360} height={720}>
+                <SignupPlayful />
+                {note('mascot Gus guides · age/sex/measurements as chips', { top: 200, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="home" title="Home" subtitle="One huge CTA · greeting · last result · tip · prominent disclaimer">
+              <DCArtboard id="home-a" label="A · Clinical" width={360} height={720}>
+                <HomeClinical />
+                {note('single emphasized CTA', { top: 220, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="home-b" label="B · Warm" width={360} height={720}>
+                <HomeWarm />
+              </DCArtboard>
+              <DCArtboard id="home-c" label="C · Playful" width={360} height={720}>
+                <HomePlayful />
+                {note('quick-tap symptom shortcuts above the fold', { top: 460, right: -8, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="chat" title="Analysis (Chat)" subtitle="Hybrid: guided questions with free-text fallback · disclaimer always visible">
+              <DCArtboard id="chat-a" label="A · Clinical" width={360} height={720}>
+                <ChatClinical />
+                {note('inline severity scale = structured input', { top: 320, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="chat-b" label="B · Warm" width={360} height={720}>
+                <ChatWarm />
+                {note('"Dr" avatar adds human feel', { top: 60, left: -120, transform: 'rotate(-2deg)' })}
+              </DCArtboard>
+              <DCArtboard id="chat-c" label="C · Playful" width={360} height={720}>
+                <ChatPlayful />
+                {note('progress bar reduces "how long?" anxiety', { top: 50, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="history" title="History" subtitle="Reverse-chrono list · three densities">
+              <DCArtboard id="hist-a" label="A · Clinical" width={360} height={720}>
+                <HistoryClinical />
+              </DCArtboard>
+              <DCArtboard id="hist-b" label="B · Warm" width={360} height={720}>
+                <HistoryWarm />
+              </DCArtboard>
+              <DCArtboard id="hist-c" label="C · Playful" width={360} height={720}>
+                <HistoryPlayful />
+                {note('grouped timeline, dotted spine', { top: 200, right: -8, transform: 'rotate(2deg)' })}
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="edu" title="Education" subtitle="Browse pattern varies — list / featured-hero / topic grid">
+              <DCArtboard id="edu-a" label="A · Clinical" width={360} height={720}>
+                <EduClinical />
+              </DCArtboard>
+              <DCArtboard id="edu-b" label="B · Warm" width={360} height={720}>
+                <EduWarm />
+              </DCArtboard>
+              <DCArtboard id="edu-c" label="C · Playful" width={360} height={720}>
+                <EduPlayful />
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="profile" title="Profile" subtitle="Disclaimer required · settings list">
+              <DCArtboard id="prof-a" label="A · Clinical" width={360} height={720}>
+                <ProfileClinical />
+              </DCArtboard>
+              <DCArtboard id="prof-b" label="B · Warm" width={360} height={720}>
+                <ProfileWarm />
+              </DCArtboard>
+              <DCArtboard id="prof-c" label="C · Playful" width={360} height={720}>
+                <ProfilePlayful />
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="next" title="Next steps" subtitle="Pick a column to take to mid-fi, or mix — e.g. Warm chat + Clinical history">
+              <DCArtboard id="next-a" label="Open questions" width={420} height={300}>
+                <div className="wf" style={{ padding: 18, gap: 10 }}>
+                  <div className="big">Open questions</div>
+                  <ul style={{ paddingLeft: 18, lineHeight: 1.4, fontSize: 14 }}>
+                    <li>Should the chat allow voice input from the start, or v2?</li>
+                    <li>Empty states for History &amp; Education — design before mid-fi?</li>
+                    <li>Onboarding flow (consent, age/gender, conditions) — separate exploration?</li>
+                    <li>Detail views (analysis result, article reader) — next round?</li>
+                  </ul>
+                  <div className="tiny muted">
+                    Tell me which column to commit to and I'll iterate at higher fidelity.
+                  </div>
+                </div>
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Color">
+              <TweakColor label="Accent" value={tweaks.accent} onChange={v => setTweak('accent', v)} />
+              <TweakColor label="Ink" value={tweaks.ink} onChange={v => setTweak('ink', v)} />
+              <TweakColor label="Paper" value={tweaks.paper} onChange={v => setTweak('paper', v)} />
+            </TweakSection>
+            <TweakSection title="Display">
+              <TweakToggle label="Annotations" value={tweaks.showAnnotations}
+                onChange={v => setTweak('showAnnotations', v)} />
+            </TweakSection>
+            <TweakSection title="Presets">
+              <TweakButton label="Reset (red-orange)" onClick={() => setTweak({ accent: '#d94a2a', ink: '#1a1a1a', paper: '#fafaf7' })} />
+              <TweakButton label="Medical teal" onClick={() => setTweak({ accent: '#0a8a8a', ink: '#1a1a1a', paper: '#fafaf7' })} />
+              <TweakButton label="Soft green" onClick={() => setTweak({ accent: '#3aa66a', ink: '#1a1a1a', paper: '#fafaf7' })} />
+              <TweakButton label="Calm blue" onClick={() => setTweak({ accent: '#2f6fb8', ink: '#1a1a1a', paper: '#fafaf7' })} />
+            </TweakSection>
+          </TweaksPanel>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

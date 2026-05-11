@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter --version)",
+      "Bash(dart run *)",
+      "Bash(flutter pub *)",
+      "Bash(flutter devices *)",
+      "Bash(flutter create *)",
+      "Bash(flutter run *)",
+      "Bash(adb devices *)",
+      "Bash(adb disconnect *)",
+      "Bash(adb kill-server *)",
+      "Bash(adb start-server *)"
+    ]
+  }
+}

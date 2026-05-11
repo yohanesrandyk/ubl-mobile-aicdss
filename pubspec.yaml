@@ -1,0 +1,58 @@
+name: aicdss_mobile
+description: AI Clinical Decision Support System Mobile Application
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP & Networking
+  dio: ^5.7.0
+  pretty_dio_logger: ^1.4.0
+  connectivity_plus: ^6.1.0
+
+  # State Management
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Dependency Injection
+  get_it: ^8.0.3
+
+  # Storage
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # Biometric / Local Auth
+  local_auth: ^2.3.0
+
+  # Functional Programming
+  dartz: ^0.10.1
+
+  # JSON Serialization
+  json_annotation: ^4.9.0
+
+  # Environment
+  flutter_dotenv: ^5.2.1
+
+  # Routing
+  go_router: ^14.6.2
+
+  # Logging
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ">=2.4.0 <2.5.0"
+  json_serializable: ^6.8.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
